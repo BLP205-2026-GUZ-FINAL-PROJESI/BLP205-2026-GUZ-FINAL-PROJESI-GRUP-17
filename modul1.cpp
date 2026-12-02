@@ -86,6 +86,58 @@ bool kitapSonaEkle(KitapListesi& l, int id, const string& ad, const string& yaza
     return true;
 }
 
+bool kitapOncesineEkle(KitapListesi& l, int hedefId, int id, const string& ad, const string& yazar, int sayfa) {
+    Kitap* hedef = kitapBul(l, hedefId);
+    if (hedef == NULL) {
+        cout << "Hata: Hedef kitap ID bulunamadi.\n";
+        return false;
+    }
+    if (!kitapVerisiGecerliMi(id, ad, yazar, sayfa)) {
+        cout << "Gecersiz kitap bilgisi (ID/sayfa > 0 olmali, bosluk veya '|' olmamali).\n";
+        return false;
+    }
+    if (kitapBul(l, id) != NULL) {
+        cout << "Hata: Bu ID zaten mevcut.\n";
+        return false;
+    }
+    if (hedef == l.bas) {
+        return kitapBasaEkle(l, id, ad, yazar, sayfa);
+    }
+
+    Kitap* yeni = kitapDugumuOlustur(id, ad, yazar, sayfa);
+    // Hedefin prev baglantisi degismeden once yeni dugumu araya bagla
+    yeni->next = hedef;
+    yeni->prev = hedef->prev;
+    hedef->prev->next = yeni;
+    hedef->prev = yeni;
+    l.adet++;
+    return true;
+}
+
+bool kitapSil(KitapListesi& l, int id) {
+    Kitap* h = kitapBul(l, id);
+    if (h == NULL) {
+        cout << "Kitap bulunamadi.\n";
+        return false;
+    }
+
+    if (h->prev != NULL) {
+        h->prev->next = h->next;
+    } else {
+        l.bas = h->next;
+    }
+
+    if (h->next != NULL) {
+        h->next->prev = h->prev;
+    } else {
+        l.son = h->prev;
+    }
+
+    delete h;
+    l.adet--;
+    return true;
+}
+
 void listeyiTemizle(KitapListesi& l) {
     Kitap* p = l.bas;
     while (p != NULL) {

@@ -26,6 +26,8 @@ Kitap* kitapDugumuOlustur(int id, const std::string& ad, const std::string& yaza
 Kitap* kitapBul(const KitapListesi& l, int id);
 bool kitapBasaEkle(KitapListesi& l, int id, const std::string& ad, const std::string& yazar, int sayfa);
 bool kitapSonaEkle(KitapListesi& l, int id, const std::string& ad, const std::string& yazar, int sayfa);
+bool kitapOncesineEkle(KitapListesi& l, int hedefId, int id, const std::string& ad, const std::string& yazar, int sayfa);
+bool kitapSil(KitapListesi& l, int id);
 void listeyiTemizle(KitapListesi& l);
 
 #endif
