@@ -39,6 +39,44 @@ g++ -std=c++11 modul1.cpp tests/modul1_test.cpp -o modul1_test
   0. Ana menüye dön
 - **Modül 3 Entegrasyonu:** `listedenDiziyeAktar(const KitapListesi& l, Kitap dizi[], int maxAdet)` fonksiyonu bağlı listedeki kitapları kopya diziye aktarır; orijinal liste sırası bozulmaz.
 
+## Örnek Kullanım
+
+Program çalıştırıldığında ana menüden `1` (Modül 1) seçilir. Örnek veri yükleme (`13`), ileri listeleme (`5`), katalog analizi (`7`) ve dairesel duyuru turu (`10`) çalıştırıldığında elde edilen örnek çıktı:
+
+```text
+=== KAMPUS KUTUPHANESI VE OGRENCI HIZMETLERI ===
+1. Modul 1: Kitap Katalogu ve Duyurular
+...
+Secim: 1
+
+Secim: 13
+Ornek veriler yuklendi.
+
+Secim: 5
+ID: 101 | Ad: Veri Yapilari | Yazar: Ali Yilmaz | Sayfa: 350
+ID: 102 | Ad: C++ Programlama | Yazar: Ayse Kaya | Sayfa: 420
+ID: 103 | Ad: Algoritma Analizi | Yazar: Mehmet Demir | Sayfa: 510
+ID: 104 | Ad: Veritabani Sistemleri | Yazar: Zeynep Arslan | Sayfa: 280
+ID: 105 | Ad: Isletim Sistemleri | Yazar: Can Ozturk | Sayfa: 600
+
+Secim: 7
+Toplam kitap: 5
+Toplam sayfa: 2160
+Ortalama sayfa: 432.00
+En az sayfali: Veritabani Sistemleri (280 sayfa)
+En cok sayfali: Isletim Sistemleri (600 sayfa)
+
+Secim: 10
+[1] Kutuphane cumartesi gunleri 09:00-17:00 arasi aciktir.
+[2] Yeni donem veri yapilari kitaplari raflara eklendi.
+[3] Sinav haftasinda okuma salonu 24 saat acik olacaktir.
+```
+
+## Testler ve Ekran Görüntüleri
+
+- Tüm test senaryoları ve sonuçları [TEST_SENARYOLARI.md](TEST_SENARYOLARI.md) dosyasında yer almaktadır.
+- Ekran görüntüleri tüm modüller birleştirildikten sonra `screenshots/` klasörüne eklenip bu bölüme bağlanacaktır.
+
 ## Bilinen Sınırlılıklar
 
 - Dosya ayıracı olarak `|` kullanıldığı için kitap adı ve yazar adında `|` karakteri kabul edilmez.
