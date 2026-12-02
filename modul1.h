@@ -59,4 +59,8 @@ void duyuruTemizle(DuyuruListesi& d);
 bool katalogDosyayaYaz(const KitapListesi& l, const std::string& dosyaAdi);
 bool katalogDosyadanOkuYazdir(const std::string& dosyaAdi);
 
+// Menu ve ornek veri
+void modul1Menu(KitapListesi& kitaplar, DuyuruListesi& duyurular);
+void ornekVeriYukle(KitapListesi& kitaplar, DuyuruListesi& duyurular);
+
 #endif

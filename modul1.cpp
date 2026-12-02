@@ -375,3 +375,171 @@ bool katalogDosyadanOkuYazdir(const string& dosyaAdi) {
     }
     return true;
 }
+
+// Kullanicidan pozitif tamsayi okur; hata veya <= 0 durumunda false doner
+static bool pozitifTamSayiAl(const string& istem, int& deger) {
+    cout << istem;
+    if (!(cin >> deger)) {
+        cin.clear();
+        cin.ignore(10000, '\n');
+        cout << "Gecersiz sayi girisi.\n";
+        return false;
+    }
+    cin.ignore(10000, '\n');
+    if (deger <= 0) {
+        cout << "Deger pozitif olmalidir.\n";
+        return false;
+    }
+    return true;
+}
+
+// Kullanicidan bos olmayan ve '|' icermeyen metin satiri okur
+static bool metinSatirAl(const string& istem, string& deger) {
+    cout << istem;
+    if (!getline(cin, deger) || deger.empty()) {
+        cout << "Metin alani bos birakilamaz.\n";
+        return false;
+    }
+    if (deger.find('|') != string::npos) {
+        cout << "Hata: '|' karakteri kullanilamaz.\n";
+        return false;
+    }
+    return true;
+}
+
+// Kitap ekleme secenekleri icin ortak girdi okuma yardimcisi
+static bool kitapBilgisiAl(int& id, string& ad, string& yazar, int& sayfa) {
+    if (!pozitifTamSayiAl("Kitap ID: ", id)) return false;
+    if (!metinSatirAl("Kitap adi: ", ad)) return false;
+    if (!metinSatirAl("Yazar adi: ", yazar)) return false;
+    if (!pozitifTamSayiAl("Sayfa sayisi: ", sayfa)) return false;
+    return true;
+}
+
+void ornekVeriYukle(KitapListesi& kitaplar, DuyuruListesi& duyurular) {
+    const int ids[5] = {101, 102, 103, 104, 105};
+    const char* adlar[5] = {
+        "Veri Yapilari",
+        "C++ Programlama",
+        "Algoritma Analizi",
+        "Veritabani Sistemleri",
+        "Isletim Sistemleri"
+    };
+    const char* yazarlar[5] = {
+        "Ali Yilmaz",
+        "Ayse Kaya",
+        "Mehmet Demir",
+        "Zeynep Arslan",
+        "Can Ozturk"
+    };
+    const int sayfalar[5] = {350, 420, 510, 280, 600};
+
+    for (int i = 0; i < 5; i++) {
+        if (kitapBul(kitaplar, ids[i]) == NULL) {
+            kitapSonaEkle(kitaplar, ids[i], adlar[i], yazarlar[i], sayfalar[i]);
+        }
+    }
+
+    if (duyurular.adet == 0) {
+        duyuruEkle(duyurular, 1, "Kutuphane cumartesi gunleri 09:00-17:00 arasi aciktir.");
+        duyuruEkle(duyurular, 2, "Yeni donem veri yapilari kitaplari raflara eklendi.");
+        duyuruEkle(duyurular, 3, "Sinav haftasinda okuma salonu 24 saat acik olacaktir.");
+    }
+    cout << "Ornek veriler yuklendi.\n";
+}
+
+void modul1Menu(KitapListesi& kitaplar, DuyuruListesi& duyurular) {
+    int secim = -1;
+    while (true) {
+        cout << "\n=== MODUL 1: KATALOG VE DUYURULAR ===\n"
+             << " 1. Kitap basa ekle\n"
+             << " 2. Kitap sona ekle\n"
+             << " 3. Kitabi hedef ID oncesine ekle\n"
+             << " 4. Kitap sil (ID ile)\n"
+             << " 5. Ileri listele\n"
+             << " 6. Geri listele\n"
+             << " 7. Katalog analizi\n"
+             << " 8. Sayfa esigini asan kitaplar\n"
+             << " 9. Duyuru ekle\n"
+             << "10. Duyurulari goster (tam tur)\n"
+             << "11. Katalogu dosyaya yaz\n"
+             << "12. Dosyadan oku ve goster\n"
+             << "13. Ornek veri yukle\n"
+             << " 0. Ana menuye don\n"
+             << "Secim: ";
+
+        if (!(cin >> secim)) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            cout << "Gecersiz secim, tekrar deneyin.\n";
+            continue;
+        }
+        cin.ignore(10000, '\n');
+
+        if (secim == 0) {
+            break;
+        }
+
+        int id = 0, hedefId = 0, sayfa = 0, esik = 0, duyuruNo = 0;
+        string ad, yazar, metin;
+
+        switch (secim) {
+            case 1:
+                if (kitapBilgisiAl(id, ad, yazar, sayfa)) {
+                    kitapBasaEkle(kitaplar, id, ad, yazar, sayfa);
+                }
+                break;
+            case 2:
+                if (kitapBilgisiAl(id, ad, yazar, sayfa)) {
+                    kitapSonaEkle(kitaplar, id, ad, yazar, sayfa);
+                }
+                break;
+            case 3:
+                if (pozitifTamSayiAl("Hedef kitap ID: ", hedefId) &&
+                    kitapBilgisiAl(id, ad, yazar, sayfa)) {
+                    kitapOncesineEkle(kitaplar, hedefId, id, ad, yazar, sayfa);
+                }
+                break;
+            case 4:
+                if (pozitifTamSayiAl("Silinecek kitap ID: ", id)) {
+                    kitapSil(kitaplar, id);
+                }
+                break;
+            case 5:
+                ileriListele(kitaplar);
+                break;
+            case 6:
+                geriListele(kitaplar);
+                break;
+            case 7:
+                katalogAnalizi(kitaplar);
+                break;
+            case 8:
+                if (pozitifTamSayiAl("Sayfa esigi: ", esik)) {
+                    esikUstuListele(kitaplar, esik);
+                }
+                break;
+            case 9:
+                if (pozitifTamSayiAl("Duyuru no: ", duyuruNo) &&
+                    metinSatirAl("Duyuru metni: ", metin)) {
+                    duyuruEkle(duyurular, duyuruNo, metin);
+                }
+                break;
+            case 10:
+                duyuruTamTur(duyurular);
+                break;
+            case 11:
+                katalogDosyayaYaz(kitaplar, "katalog.txt");
+                break;
+            case 12:
+                katalogDosyadanOkuYazdir("katalog.txt");
+                break;
+            case 13:
+                ornekVeriYukle(kitaplar, duyurular);
+                break;
+            default:
+                cout << "Gecersiz secim, tekrar deneyin.\n";
+                break;
+        }
+    }
+}

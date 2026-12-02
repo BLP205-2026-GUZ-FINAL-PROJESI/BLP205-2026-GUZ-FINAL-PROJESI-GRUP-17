@@ -14,6 +14,14 @@ struct CoutCapture {
     std::string str() const { return oss.str(); }
 };
 
+// Test sirasinda std::cin girdisini simule etmek icin RAII yardimcisi
+struct CinFeed {
+    std::istringstream iss;
+    std::streambuf* oldBuf;
+    explicit CinFeed(const std::string& input) : iss(input), oldBuf(std::cin.rdbuf(iss.rdbuf())) {}
+    ~CinFeed() { std::cin.rdbuf(oldBuf); }
+};
+
 static void testBasaVeSonaEkle() {
     KitapListesi l;
     listeBaslat(l);
@@ -276,12 +284,58 @@ static void testDosyaIslemleri() {
     std::remove(bozukDosya.c_str());
 }
 
+static void testOrnekVeriVeMenu() {
+    KitapListesi kitaplar;
+    DuyuruListesi duyurular;
+    listeBaslat(kitaplar);
+    duyuruBaslat(duyurular);
+
+    // ornekVeriYukle idempotent calismali
+    ornekVeriYukle(kitaplar, duyurular);
+    assert(kitaplar.adet == 5 && duyurular.adet == 3);
+    ornekVeriYukle(kitaplar, duyurular);
+    assert(kitaplar.adet == 5 && duyurular.adet == 3);
+
+    listeyiTemizle(kitaplar);
+    duyuruTemizle(duyurular);
+
+    // T24: gecersiz menu secimleri (abc, 99, -1)
+    {
+        CinFeed in("abc\n99\n-1\n0\n");
+        CoutCapture cap;
+        modul1Menu(kitaplar, duyurular);
+        assert(cap.str().find("Gecersiz secim") != std::string::npos);
+    }
+
+    // T28: gecersiz ID/sayfa ve '|' iceren metin girisinde kayit eklenmez
+    {
+        CinFeed in("1\nabc\n1\n0\n1\n201\nBad|Title\n0\n");
+        CoutCapture cap;
+        modul1Menu(kitaplar, duyurular);
+        assert(kitaplar.adet == 0);
+    }
+
+    // T29: bosluklu ad girisi ve secenek 13 (ornek veri yukle)
+    {
+        CinFeed in("2\n202\nVeri Yapilari\nAli Yilmaz\n350\n13\n0\n");
+        CoutCapture cap;
+        modul1Menu(kitaplar, duyurular);
+        Kitap* k = kitapBul(kitaplar, 202);
+        assert(k != NULL && k->ad == "Veri Yapilari" && k->yazar == "Ali Yilmaz" && k->sayfa == 350);
+        assert(kitaplar.adet == 6 && duyurular.adet == 3);
+    }
+
+    listeyiTemizle(kitaplar);
+    duyuruTemizle(duyurular);
+}
+
 int main() {
     testBasaVeSonaEkle();
     testOncesineEkleVeSil();
     testListelemeAnalizEsikVeAktarma();
     testDaireselDuyuruListesi();
     testDosyaIslemleri();
-    std::cout << "Tum Task 1-5 testleri basarili.\n";
+    testOrnekVeriVeMenu();
+    std::cout << "Tum Task 1-6 testleri basarili.\n";
     return 0;
 }
