@@ -234,3 +234,62 @@ void listeyiTemizle(KitapListesi& l) {
     l.son = NULL;
     l.adet = 0;
 }
+
+void duyuruBaslat(DuyuruListesi& d) {
+    d.bas = NULL;
+    d.son = NULL;
+    d.adet = 0;
+}
+
+void duyuruEkle(DuyuruListesi& d, int no, const string& metin) {
+    if (no <= 0 || metin.empty()) {
+        cout << "Gecersiz duyuru bilgisi (no > 0 ve metin bos olmamali).\n";
+        return;
+    }
+
+    Duyuru* yeni = new Duyuru;
+    yeni->no = no;
+    yeni->metin = metin;
+    yeni->next = NULL;
+
+    if (d.bas == NULL) {
+        d.bas = d.son = yeni;
+        yeni->next = yeni;
+    } else {
+        d.son->next = yeni;
+        yeni->next = d.bas;
+        d.son = yeni;
+    }
+    d.adet++;
+}
+
+void duyuruTamTur(const DuyuruListesi& d) {
+    if (d.bas == NULL) {
+        cout << "Duyuru yok.\n";
+        return;
+    }
+    Duyuru* p = d.bas;
+    do {
+        cout << "[" << p->no << "] " << p->metin << "\n";
+        p = p->next;
+    } while (p != d.bas);
+}
+
+void duyuruTemizle(DuyuruListesi& d) {
+    if (d.bas == NULL) {
+        return;
+    }
+    // Dairesel halkayi kirip dogrusal silme yap
+    if (d.son != NULL) {
+        d.son->next = NULL;
+    }
+    Duyuru* p = d.bas;
+    while (p != NULL) {
+        Duyuru* sonraki = p->next;
+        delete p;
+        p = sonraki;
+    }
+    d.bas = NULL;
+    d.son = NULL;
+    d.adet = 0;
+}

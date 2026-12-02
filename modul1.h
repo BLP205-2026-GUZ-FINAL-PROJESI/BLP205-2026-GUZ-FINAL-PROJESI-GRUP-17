@@ -20,6 +20,20 @@ struct KitapListesi {
     int adet;
 };
 
+// Tek yonlu dairesel bagli liste dugumu (duyuru kaydi)
+struct Duyuru {
+    int no;
+    std::string metin;
+    Duyuru* next;
+};
+
+// Duyurulari yoneten dairesel liste yapisi (son->next her zaman bas'i gosterir)
+struct DuyuruListesi {
+    Duyuru* bas;
+    Duyuru* son;
+    int adet;
+};
+
 // Temel liste baslatma, arama, basa/sona ekleme ve bellek temizleme
 void listeBaslat(KitapListesi& l);
 Kitap* kitapDugumuOlustur(int id, const std::string& ad, const std::string& yazar, int sayfa);
@@ -34,5 +48,11 @@ void katalogAnalizi(const KitapListesi& l);
 void esikUstuListele(const KitapListesi& l, int esik);
 void listeyiTemizle(KitapListesi& l);
 int listedenDiziyeAktar(const KitapListesi& l, Kitap dizi[], int maxAdet);
+
+// Tek yonlu dairesel duyuru listesi islemleri
+void duyuruBaslat(DuyuruListesi& d);
+void duyuruEkle(DuyuruListesi& d, int no, const std::string& metin);
+void duyuruTamTur(const DuyuruListesi& d);
+void duyuruTemizle(DuyuruListesi& d);
 
 #endif

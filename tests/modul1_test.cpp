@@ -164,10 +164,58 @@ static void testListelemeAnalizEsikVeAktarma() {
     listeyiTemizle(l);
 }
 
+static void testDaireselDuyuruListesi() {
+    DuyuruListesi d;
+    duyuruBaslat(d);
+    assert(d.bas == NULL && d.son == NULL && d.adet == 0);
+
+    // T20: bos duyuru listesi
+    {
+        CoutCapture cap;
+        duyuruTamTur(d);
+        assert(cap.str().find("Duyuru yok") != std::string::npos);
+    }
+
+    // Gecersiz no veya bos metin eklenmemeli
+    duyuruEkle(d, 0, "Gecersiz no");
+    duyuruEkle(d, 1, "");
+    assert(d.adet == 0 && d.bas == NULL);
+
+    // T19: tek duyuru (kendini gosterir, bir kez yazdirir)
+    duyuruEkle(d, 1, "Kutuphane cumartesi acik");
+    assert(d.adet == 1 && d.bas == d.son && d.bas->next == d.bas);
+    {
+        CoutCapture cap;
+        duyuruTamTur(d);
+        std::string out = cap.str();
+        assert(out.find("Kutuphane cumartesi acik") != std::string::npos);
+    }
+
+    // T18: coklu duyuru tam tur ve son->next == bas
+    duyuruEkle(d, 2, "Yeni kitaplar geldi");
+    duyuruEkle(d, 3, "Sinav haftasi 24 saat acik");
+    assert(d.adet == 3 && d.son->next == d.bas);
+    {
+        CoutCapture cap;
+        duyuruTamTur(d);
+        std::string out = cap.str();
+        size_t p1 = out.find("Kutuphane cumartesi acik");
+        size_t p2 = out.find("Yeni kitaplar geldi");
+        size_t p3 = out.find("Sinav haftasi 24 saat acik");
+        assert(p1 != std::string::npos && p2 != std::string::npos && p3 != std::string::npos);
+        assert(p1 < p2 && p2 < p3);
+        assert(out.find("Kutuphane cumartesi acik", p1 + 1) == std::string::npos);
+    }
+
+    duyuruTemizle(d);
+    assert(d.bas == NULL && d.son == NULL && d.adet == 0);
+}
+
 int main() {
     testBasaVeSonaEkle();
     testOncesineEkleVeSil();
     testListelemeAnalizEsikVeAktarma();
-    std::cout << "Tum Task 1-3 testleri basarili.\n";
+    testDaireselDuyuruListesi();
+    std::cout << "Tum Task 1-4 testleri basarili.\n";
     return 0;
 }
