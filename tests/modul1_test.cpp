@@ -1,6 +1,16 @@
 #include "../modul1.h"
 #include <cassert>
 #include <iostream>
+#include <sstream>
+
+// Test sirasinda std::cout ciktisini yakalamak icin RAII yardimcisi
+struct CoutCapture {
+    std::ostringstream oss;
+    std::streambuf* oldBuf;
+    CoutCapture() : oldBuf(std::cout.rdbuf(oss.rdbuf())) {}
+    ~CoutCapture() { std::cout.rdbuf(oldBuf); }
+    std::string str() const { return oss.str(); }
+};
 
 static void testBasaVeSonaEkle() {
     KitapListesi l;
@@ -80,9 +90,84 @@ static void testOncesineEkleVeSil() {
     listeyiTemizle(l);
 }
 
+static void testListelemeAnalizEsikVeAktarma() {
+    KitapListesi l;
+    listeBaslat(l);
+
+    // T1 & T2: bos liste listeleme ve analiz
+    {
+        CoutCapture cap;
+        ileriListele(l);
+        geriListele(l);
+        katalogAnalizi(l);
+        std::string out = cap.str();
+        assert(out.find("Katalog bos") != std::string::npos);
+    }
+
+    assert(kitapSonaEkle(l, 101, "Veri Yapilari", "Ali Yilmaz", 350));
+    assert(kitapSonaEkle(l, 102, "C++ Programlama", "Ayse Kaya", 420));
+    assert(kitapSonaEkle(l, 103, "Algoritma Analizi", "Mehmet Demir", 510));
+    assert(kitapSonaEkle(l, 104, "Veritabani Sistemleri", "Zeynep Arslan", 280));
+    assert(kitapSonaEkle(l, 105, "Isletim Sistemleri", "Can Ozturk", 600));
+
+    // T14: ileri ve geri listeleme ters sirada
+    {
+        CoutCapture capIleri;
+        ileriListele(l);
+        std::string fOut = capIleri.str();
+        assert(fOut.find("101") < fOut.find("103") && fOut.find("103") < fOut.find("105"));
+
+        CoutCapture capGeri;
+        geriListele(l);
+        std::string bOut = capGeri.str();
+        assert(bOut.find("105") < bOut.find("103") && bOut.find("103") < bOut.find("101"));
+    }
+
+    // T15: toplam=5, toplamSayfa=2160, ort=432.00, min=280(104), max=600(105)
+    {
+        CoutCapture cap;
+        katalogAnalizi(l);
+        std::string out = cap.str();
+        assert(out.find("5") != std::string::npos);
+        assert(out.find("2160") != std::string::npos);
+        assert(out.find("432.00") != std::string::npos);
+        assert(out.find("Veritabani Sistemleri") != std::string::npos);
+        assert(out.find("Isletim Sistemleri") != std::string::npos);
+    }
+
+    // T16 & T17: esik listeleme
+    {
+        CoutCapture cap;
+        esikUstuListele(l, 400);
+        std::string out = cap.str();
+        assert(out.find("102") != std::string::npos);
+        assert(out.find("103") != std::string::npos);
+        assert(out.find("105") != std::string::npos);
+        assert(out.find("101") == std::string::npos);
+        assert(out.find("104") == std::string::npos);
+    }
+    {
+        CoutCapture cap;
+        esikUstuListele(l, 9999);
+        assert(cap.str().find("Esigi asan kitap yok") != std::string::npos);
+    }
+
+    // listedenDiziyeAktar: sinir durumlari ve tam kopya
+    Kitap dizi[10];
+    assert(listedenDiziyeAktar(l, dizi, 0) == 0);
+    assert(listedenDiziyeAktar(l, dizi, -3) == 0);
+    assert(listedenDiziyeAktar(l, dizi, 2) == 2);
+    assert(dizi[0].id == 101 && dizi[1].id == 102);
+    assert(listedenDiziyeAktar(l, dizi, 10) == 5);
+    assert(dizi[4].id == 105 && dizi[4].sayfa == 600);
+
+    listeyiTemizle(l);
+}
+
 int main() {
     testBasaVeSonaEkle();
     testOncesineEkleVeSil();
-    std::cout << "Tum Task 1-2 testleri basarili.\n";
+    testListelemeAnalizEsikVeAktarma();
+    std::cout << "Tum Task 1-3 testleri basarili.\n";
     return 0;
 }

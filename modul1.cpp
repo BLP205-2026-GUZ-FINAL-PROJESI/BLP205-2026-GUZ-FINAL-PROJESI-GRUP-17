@@ -1,4 +1,5 @@
 #include "modul1.h"
+#include <iomanip>
 #include <iostream>
 
 using namespace std;
@@ -136,6 +137,90 @@ bool kitapSil(KitapListesi& l, int id) {
     delete h;
     l.adet--;
     return true;
+}
+
+static void kitapSatirYazdir(const Kitap* p) {
+    cout << "ID: " << p->id
+         << " | Ad: " << p->ad
+         << " | Yazar: " << p->yazar
+         << " | Sayfa: " << p->sayfa << "\n";
+}
+
+void ileriListele(const KitapListesi& l) {
+    if (l.adet == 0) {
+        cout << "Katalog bos.\n";
+        return;
+    }
+    for (Kitap* p = l.bas; p != NULL; p = p->next) {
+        kitapSatirYazdir(p);
+    }
+}
+
+void geriListele(const KitapListesi& l) {
+    if (l.adet == 0) {
+        cout << "Katalog bos.\n";
+        return;
+    }
+    for (Kitap* p = l.son; p != NULL; p = p->prev) {
+        kitapSatirYazdir(p);
+    }
+}
+
+void katalogAnalizi(const KitapListesi& l) {
+    if (l.adet == 0 || l.bas == NULL) {
+        cout << "Katalog bos.\n";
+        return;
+    }
+
+    long long toplamSayfa = 0;
+    const Kitap* enAz = l.bas;
+    const Kitap* enCok = l.bas;
+
+    for (Kitap* p = l.bas; p != NULL; p = p->next) {
+        toplamSayfa += p->sayfa;
+        if (p->sayfa < enAz->sayfa) {
+            enAz = p;
+        }
+        if (p->sayfa > enCok->sayfa) {
+            enCok = p;
+        }
+    }
+
+    double ortalama = static_cast<double>(toplamSayfa) / l.adet;
+    cout << "Toplam kitap: " << l.adet << "\n";
+    cout << "Toplam sayfa: " << toplamSayfa << "\n";
+    cout << "Ortalama sayfa: " << fixed << setprecision(2) << ortalama << "\n";
+    cout << "En az sayfali: " << enAz->ad << " (" << enAz->sayfa << " sayfa)\n";
+    cout << "En cok sayfali: " << enCok->ad << " (" << enCok->sayfa << " sayfa)\n";
+}
+
+void esikUstuListele(const KitapListesi& l, int esik) {
+    if (l.adet == 0) {
+        cout << "Katalog bos.\n";
+        return;
+    }
+    int bulunan = 0;
+    for (Kitap* p = l.bas; p != NULL; p = p->next) {
+        if (p->sayfa > esik) {
+            kitapSatirYazdir(p);
+            bulunan++;
+        }
+    }
+    if (bulunan == 0) {
+        cout << "Esigi asan kitap yok.\n";
+    }
+}
+
+int listedenDiziyeAktar(const KitapListesi& l, Kitap dizi[], int maxAdet) {
+    if (maxAdet <= 0) {
+        return 0;
+    }
+    int i = 0;
+    for (Kitap* p = l.bas; p != NULL && i < maxAdet; p = p->next) {
+        dizi[i] = *p;
+        i++;
+    }
+    return i;
 }
 
 void listeyiTemizle(KitapListesi& l) {

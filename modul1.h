@@ -28,6 +28,11 @@ bool kitapBasaEkle(KitapListesi& l, int id, const std::string& ad, const std::st
 bool kitapSonaEkle(KitapListesi& l, int id, const std::string& ad, const std::string& yazar, int sayfa);
 bool kitapOncesineEkle(KitapListesi& l, int hedefId, int id, const std::string& ad, const std::string& yazar, int sayfa);
 bool kitapSil(KitapListesi& l, int id);
+void ileriListele(const KitapListesi& l);
+void geriListele(const KitapListesi& l);
+void katalogAnalizi(const KitapListesi& l);
+void esikUstuListele(const KitapListesi& l, int esik);
 void listeyiTemizle(KitapListesi& l);
+int listedenDiziyeAktar(const KitapListesi& l, Kitap dizi[], int maxAdet);
 
 #endif
