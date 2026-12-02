@@ -1,6 +1,8 @@
 #include "modul1.h"
+#include <fstream>
 #include <iomanip>
 #include <iostream>
+#include <sstream>
 
 using namespace std;
 
@@ -292,4 +294,84 @@ void duyuruTemizle(DuyuruListesi& d) {
     d.bas = NULL;
     d.son = NULL;
     d.adet = 0;
+}
+
+// Metnin yalnizca rakamlardan olusan pozitif bir tamsayi olup olmadigini kontrol eder
+static bool pozitifSayiyaCevir(const string& s, int& sonuc) {
+    if (s.empty()) {
+        return false;
+    }
+    stringstream ss(s);
+    int deger = 0;
+    char ekstra = '\0';
+    if (!(ss >> deger) || (ss >> ekstra) || deger <= 0) {
+        return false;
+    }
+    sonuc = deger;
+    return true;
+}
+
+bool katalogDosyayaYaz(const KitapListesi& l, const string& dosyaAdi) {
+    ofstream f(dosyaAdi.c_str());
+    if (!f) {
+        cout << "Dosya acilamadi: " << dosyaAdi << "\n";
+        return false;
+    }
+    for (Kitap* p = l.bas; p != NULL; p = p->next) {
+        f << p->id << '|' << p->ad << '|' << p->yazar << '|' << p->sayfa << '\n';
+    }
+    f.close();
+    cout << "Katalog dosyaya yazildi: " << dosyaAdi << "\n";
+    return true;
+}
+
+bool katalogDosyadanOkuYazdir(const string& dosyaAdi) {
+    ifstream f(dosyaAdi.c_str());
+    if (!f) {
+        cout << "Dosya bulunamadi: " << dosyaAdi << "\n";
+        return false;
+    }
+
+    string satir;
+    int gecerliSayac = 0;
+    int toplamSatir = 0;
+    while (getline(f, satir)) {
+        if (!satir.empty() && satir[satir.size() - 1] == '\r') {
+            satir.erase(satir.size() - 1);
+        }
+        if (satir.empty()) {
+            continue;
+        }
+        toplamSatir++;
+
+        stringstream ss(satir);
+        string idS, ad, yazar, sayfaS;
+        if (!getline(ss, idS, '|') || !getline(ss, ad, '|') ||
+            !getline(ss, yazar, '|') || !getline(ss, sayfaS)) {
+            cout << "Uyari: Bozuk satir atlandi.\n";
+            continue;
+        }
+
+        int id = 0;
+        int sayfa = 0;
+        if (!pozitifSayiyaCevir(idS, id) || !pozitifSayiyaCevir(sayfaS, sayfa) ||
+            ad.empty() || yazar.empty()) {
+            cout << "Uyari: Gecersiz kayit satiri atlandi.\n";
+            continue;
+        }
+
+        cout << "ID: " << id
+             << " | Ad: " << ad
+             << " | Yazar: " << yazar
+             << " | Sayfa: " << sayfa << "\n";
+        gecerliSayac++;
+    }
+    f.close();
+
+    if (toplamSatir == 0) {
+        cout << "Dosya bos.\n";
+    } else if (gecerliSayac == 0) {
+        cout << "Gecerli kayit bulunamadi.\n";
+    }
+    return true;
 }

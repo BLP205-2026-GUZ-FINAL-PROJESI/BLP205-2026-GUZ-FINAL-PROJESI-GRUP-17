@@ -55,4 +55,8 @@ void duyuruEkle(DuyuruListesi& d, int no, const std::string& metin);
 void duyuruTamTur(const DuyuruListesi& d);
 void duyuruTemizle(DuyuruListesi& d);
 
+// Dosya islemleri
+bool katalogDosyayaYaz(const KitapListesi& l, const std::string& dosyaAdi);
+bool katalogDosyadanOkuYazdir(const std::string& dosyaAdi);
+
 #endif

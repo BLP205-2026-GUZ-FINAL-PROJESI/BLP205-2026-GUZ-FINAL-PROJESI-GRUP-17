@@ -1,5 +1,7 @@
 #include "../modul1.h"
 #include <cassert>
+#include <cstdio>
+#include <fstream>
 #include <iostream>
 #include <sstream>
 
@@ -211,11 +213,75 @@ static void testDaireselDuyuruListesi() {
     assert(d.bas == NULL && d.son == NULL && d.adet == 0);
 }
 
+static void testDosyaIslemleri() {
+    const std::string testDosya = "test_katalog_tmp.txt";
+    const std::string bosDosya = "test_bos_tmp.txt";
+    const std::string bozukDosya = "test_bozuk_tmp.txt";
+    std::remove(testDosya.c_str());
+    std::remove(bosDosya.c_str());
+    std::remove(bozukDosya.c_str());
+
+    // T23: olmayan dosya okuma
+    {
+        CoutCapture cap;
+        assert(!katalogDosyadanOkuYazdir("olmayan_dosya_xyz.txt"));
+        assert(cap.str().find("Dosya bulunamadi") != std::string::npos);
+    }
+
+    // T26: bos dosya okuma
+    {
+        std::ofstream f(bosDosya.c_str());
+        f.close();
+        CoutCapture cap;
+        assert(katalogDosyadanOkuYazdir(bosDosya));
+        assert(cap.str().find("Dosya bos") != std::string::npos);
+    }
+
+    // T27: bozuk satir okuma (cokme olmadan atlanmali, gecerli satir okunmali)
+    {
+        std::ofstream f(bozukDosya.c_str());
+        f << "abc|x\n";
+        f << "101|Ad|Yazar|sayidegil\n";
+        f << "0|SifirId|Yazar|100\n";
+        f << "102|C++ Programlama|Ayse Kaya|420\n";
+        f.close();
+
+        CoutCapture cap;
+        assert(katalogDosyadanOkuYazdir(bozukDosya));
+        std::string out = cap.str();
+        assert(out.find("102") != std::string::npos);
+        assert(out.find("C++ Programlama") != std::string::npos);
+    }
+
+    // T21, T22, T30: yazip tekrar okuma
+    KitapListesi l;
+    listeBaslat(l);
+    assert(kitapSonaEkle(l, 101, "Veri Yapilari", "Ali Yilmaz", 350));
+    assert(kitapSonaEkle(l, 102, "C++ Programlama", "Ayse Kaya", 420));
+    assert(katalogDosyayaYaz(l, testDosya));
+
+    {
+        CoutCapture cap;
+        assert(katalogDosyadanOkuYazdir(testDosya));
+        std::string out = cap.str();
+        assert(out.find("101") != std::string::npos);
+        assert(out.find("Veri Yapilari") != std::string::npos);
+        assert(out.find("102") != std::string::npos);
+        assert(out.find("C++ Programlama") != std::string::npos);
+    }
+
+    listeyiTemizle(l);
+    std::remove(testDosya.c_str());
+    std::remove(bosDosya.c_str());
+    std::remove(bozukDosya.c_str());
+}
+
 int main() {
     testBasaVeSonaEkle();
     testOncesineEkleVeSil();
     testListelemeAnalizEsikVeAktarma();
     testDaireselDuyuruListesi();
-    std::cout << "Tum Task 1-4 testleri basarili.\n";
+    testDosyaIslemleri();
+    std::cout << "Tum Task 1-5 testleri basarili.\n";
     return 0;
 }
