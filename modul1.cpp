@@ -57,8 +57,10 @@ bool kitapBasaEkle(KitapListesi& l, int id, const string& ad, const string& yaza
 
     Kitap* yeni = kitapDugumuOlustur(id, ad, yazar, sayfa);
     if (l.bas == NULL) {
+        // Liste bossa ilk ve son dugum ayni olur
         l.bas = l.son = yeni;
     } else {
+        // Yeni dugumu mevcut bas dugumun onune bagla
         yeni->next = l.bas;
         l.bas->prev = yeni;
         l.bas = yeni;
@@ -79,8 +81,10 @@ bool kitapSonaEkle(KitapListesi& l, int id, const string& ad, const string& yaza
 
     Kitap* yeni = kitapDugumuOlustur(id, ad, yazar, sayfa);
     if (l.bas == NULL) {
+        // Liste bossa tek eleman hem bas hem sondur
         l.bas = l.son = yeni;
     } else {
+        // son pointer'i sayesinde sona ekleme O(1) olur
         l.son->next = yeni;
         yeni->prev = l.son;
         l.son = yeni;
@@ -104,11 +108,12 @@ bool kitapOncesineEkle(KitapListesi& l, int hedefId, int id, const string& ad, c
         return false;
     }
     if (hedef == l.bas) {
+        // Hedef ilk dugumse basa ekleme ile ayni durumdur
         return kitapBasaEkle(l, id, ad, yazar, sayfa);
     }
 
     Kitap* yeni = kitapDugumuOlustur(id, ad, yazar, sayfa);
-    // Hedefin prev baglantisi degismeden once yeni dugumu araya bagla
+    // Sira onemli: hedef->prev degismeden once yeni dugumun iki bagini kur
     yeni->next = hedef;
     yeni->prev = hedef->prev;
     hedef->prev->next = yeni;
@@ -124,12 +129,14 @@ bool kitapSil(KitapListesi& l, int id) {
         return false;
     }
 
+    // Sol baglanti: ilk dugum degilse onceki dugumu sonrakine bagla, ilk ise bas'i kaydir
     if (h->prev != NULL) {
         h->prev->next = h->next;
     } else {
         l.bas = h->next;
     }
 
+    // Sag baglanti: son dugum degilse sonraki dugumun prev'ini guncelle, son ise son'u geri al
     if (h->next != NULL) {
         h->next->prev = h->prev;
     } else {
@@ -174,7 +181,8 @@ void katalogAnalizi(const KitapListesi& l) {
         return;
     }
 
-    long long toplamSayfa = 0;
+    // Tek geciste O(n) toplam, en az ve en cok sayfali kitabi bul
+    int toplamSayfa = 0;
     const Kitap* enAz = l.bas;
     const Kitap* enCok = l.bas;
 
@@ -188,7 +196,8 @@ void katalogAnalizi(const KitapListesi& l) {
         }
     }
 
-    double ortalama = static_cast<double>(toplamSayfa) / l.adet;
+    // Tam sayi bolmesini onlemek icin (double) donusumu yapilir
+    double ortalama = (double)toplamSayfa / l.adet;
     cout << "Toplam kitap: " << l.adet << "\n";
     cout << "Toplam sayfa: " << toplamSayfa << "\n";
     cout << "Ortalama sayfa: " << fixed << setprecision(2) << ortalama << "\n";
@@ -217,6 +226,7 @@ int listedenDiziyeAktar(const KitapListesi& l, Kitap dizi[], int maxAdet) {
     if (maxAdet <= 0) {
         return 0;
     }
+    // Modul 3 siralama yaparken orijinal listeyi bozmamak icin kopya dizi uretir
     int i = 0;
     for (Kitap* p = l.bas; p != NULL && i < maxAdet; p = p->next) {
         dizi[i] = *p;
@@ -228,6 +238,7 @@ int listedenDiziyeAktar(const KitapListesi& l, Kitap dizi[], int maxAdet) {
 void listeyiTemizle(KitapListesi& l) {
     Kitap* p = l.bas;
     while (p != NULL) {
+        // Silinen dugumun next alanina erismemek icin once sonraki adresi sakla
         Kitap* sonraki = p->next;
         delete p;
         p = sonraki;
@@ -255,9 +266,11 @@ void duyuruEkle(DuyuruListesi& d, int no, const string& metin) {
     yeni->next = NULL;
 
     if (d.bas == NULL) {
+        // Ilk duyuruda dugum dairesellik icin kendisini gosterir
         d.bas = d.son = yeni;
         yeni->next = yeni;
     } else {
+        // Yeni son dugum her zaman bas'i gosterir
         d.son->next = yeni;
         yeni->next = d.bas;
         d.son = yeni;
@@ -270,6 +283,7 @@ void duyuruTamTur(const DuyuruListesi& d) {
         cout << "Duyuru yok.\n";
         return;
     }
+    // do-while kullanilir cunku baslangicta p == d.bas; bas'a donunce durur (sonsuz dongu olmaz)
     Duyuru* p = d.bas;
     do {
         cout << "[" << p->no << "] " << p->metin << "\n";
