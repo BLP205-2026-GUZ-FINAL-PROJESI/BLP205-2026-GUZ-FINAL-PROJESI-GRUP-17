@@ -147,7 +147,11 @@ Secim: 10
 
 ![Modül 3 Quick Sort (ID'ye Göre)](screenshots/modul3_quicksort.png)
 
-*(Ana menü ve Modül 4 ekran görüntüleri eklenecektir.)*
+### Modül 4 Ekran Görüntüsü
+
+![Modül 4 Komşuluk Matrisi](screenshots/modul4_komsuluk_matrisi.png)
+
+*(Ana menü ekran görüntüsü eklenecektir.)*
 
 ## Bilinen Sınırlılıklar
 
