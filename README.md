@@ -143,7 +143,11 @@ Secim: 10
 
 ![Modül 2 İşlem Geçmişi (Stack - LIFO)](screenshots/modul2_stack_lifo.jpg)
 
-*(Ana menü ve Modül 3, 4 ekran görüntüleri tüm modüller tamamlandığında eklenecektir.)*
+### Modül 3 Ekran Görüntüsü
+
+![Modül 3 Quick Sort (ID'ye Göre)](screenshots/modul3_quicksort.png)
+
+*(Ana menü ve Modül 4 ekran görüntüleri eklenecektir.)*
 
 ## Bilinen Sınırlılıklar
 
