@@ -58,3 +58,21 @@ g++ -std=c++11 -Wall -Wextra modul2.cpp tests/modul2_test.cpp -o modul2_test.exe
 | M2-T5 | Son eleman silinince `rear` sıfırlama | Kuyruktaki son eleman çıkarıldıktan sonra `104` ekleme | `front == NULL` ve `rear == NULL` olur; sonraki `enqueue` sorunsuz çalışır | Geçti (`tests/modul2_test.cpp`) |
 | M2-T6 | Bellek temizleme ve yeniden kullanım | Dolu yığın ve kuyrukta `kuyrukTemizle` / `yiginTemizle` sonrası tekrar ekleme | Tüm düğümler `delete` edilir, `adet == 0`, işaretçiler `NULL` olur ve tekrar kullanılabilir | Geçti (`tests/modul2_test.cpp`) |
 | M2-T7 | Menü akışı ve geçersiz giriş | `abc`, `99`, `1..7`, `0` menü komutları | Geçersiz girişlerde uyarı verir, tüm alt menü seçenekleri çalışır | Geçti (`tests/modul2_test.cpp` & `kutuphane.exe`) |
+
+---
+
+# Modül 3 Test Senaryoları (M3-T1–M3-T5)
+
+Derleme ve çalıştırma:
+```bash
+g++ -std=c++11 -Wall -Wextra modul1.cpp modul3.cpp tests/modul3_test.cpp -o modul3_test
+./modul3_test
+```
+
+| # | Test | Girdi / Koşul | Beklenen | Gerçekleşen |
+|---|---|---|---|---|
+| M3-T1 | Boş kitap listesi ve boş dizi | Boşken `modul3Menu` seçenek `1` ve `2`, `NULL`/0 boyutlu algoritma çağrıları | `"Katalog bos"` mesajı, sayaçlar `0`, `binarySearchId` `-1` döner, çökme yok | Geçti (`tests/modul3_test.cpp`) |
+| M3-T2 | Tek elemanlı dizi | 1 kitaplı dizi üzerinde sıralama ve `105` / `999` araması | Sıralama sayaçları `0`, `105` indeksi `0` (`adim=1`), `999` sonucu `-1` (`adim=1`) | Geçti (`tests/modul3_test.cpp`) |
+| M3-T3 | Bubble Sort vs Insertion Sort (sayfa) | Karışık sayfalı 5 kitap (`510, 350, 600, 280, 420`) ve ardından zaten sıralı dizi | Her ikisi de `280, 350, 420, 510, 600` üretir; karşılaştırma/takas/kaydırma sayıları raporlanır; orijinal liste korunur | Geçti (`tests/modul3_test.cpp` & `kutuphane`) |
+| M3-T4 | Quick Sort ve Binary Search (ID) | Karışık ID'li 5 kitap (`105, 101, 104, 102, 103`), bulunan (`101, 103, 105`) ve bulunamayan (`100, 999`) ID | Quick Sort ID artan sıraya koyar; Binary Search indeks ve adım sayısını doğru döner | Geçti (`tests/modul3_test.cpp` & `kutuphane`) |
+| M3-T5 | Menü akışı ve geçersiz giriş | Menüde `abc`, `99`, `1`, `2` + geçersiz ID (`abc`, `-5`) + geçerli ID (`104`, `999`), `0` | Hatalı girişlerde anlaşılır mesaj verir, geçerli seçenekler sorunsuz çalışır | Geçti (`tests/modul3_test.cpp` & `kutuphane`) |
