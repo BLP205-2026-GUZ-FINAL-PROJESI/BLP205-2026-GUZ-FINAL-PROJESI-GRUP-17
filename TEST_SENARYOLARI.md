@@ -76,3 +76,22 @@ g++ -std=c++11 -Wall -Wextra modul1.cpp modul3.cpp tests/modul3_test.cpp -o modu
 | M3-T3 | Bubble Sort vs Insertion Sort (sayfa) | Karışık sayfalı 5 kitap (`510, 350, 600, 280, 420`) ve ardından zaten sıralı dizi | Her ikisi de `280, 350, 420, 510, 600` üretir; karşılaştırma/takas/kaydırma sayıları raporlanır; orijinal liste korunur | Geçti (`tests/modul3_test.cpp` & `kutuphane`) |
 | M3-T4 | Quick Sort ve Binary Search (ID) | Karışık ID'li 5 kitap (`105, 101, 104, 102, 103`), bulunan (`101, 103, 105`) ve bulunamayan (`100, 999`) ID | Quick Sort ID artan sıraya koyar; Binary Search indeks ve adım sayısını doğru döner | Geçti (`tests/modul3_test.cpp` & `kutuphane`) |
 | M3-T5 | Menü akışı ve geçersiz giriş | Menüde `abc`, `99`, `1`, `2` + geçersiz ID (`abc`, `-5`) + geçerli ID (`104`, `999`), `0` | Hatalı girişlerde anlaşılır mesaj verir, geçerli seçenekler sorunsuz çalışır | Geçti (`tests/modul3_test.cpp` & `kutuphane`) |
+
+---
+
+# Modül 4 Test Senaryoları (M4-T1–M4-T6)
+
+Derleme ve çalıştırma:
+```bash
+g++ -std=c++11 -Wall -Wextra modul4.cpp tests/modul4_test.cpp -o modul4_test
+./modul4_test
+```
+
+| # | Test | Girdi / Koşul | Beklenen | Gerçekleşen |
+|---|---|---|---|---|
+| M4-T1 | Boş graf durumu | `grafSifirla` sonrası matris, BFS, DFS, Dijkstra ve menü `1..4` | `"Kampus graf verisi bos."` mesajı verir, çökme olmaz | Geçti (`tests/modul4_test.cpp`) |
+| M4-T2 | Örnek kampüs modeli ve matris simetrisi | 6 birimlik örnek veri, `komsulukMatrisiniYazdir`, geçersiz `grafKenarEkle` | Matris simetrik (`[i][j] == [j][i]`), köşegen `0`, geçersiz kenarlar `false` | Geçti (`tests/modul4_test.cpp`) |
+| M4-T3 | BFS gezinme sırası ve sınır kontrolü | Başlangıç `[1] Merkez Kutuphane`, ardından `-1` | `1 -> 2 -> 4 -> 5 -> 3 -> 6` (`6 / 6`), `-1` için uyarı mesajı | Geçti (`tests/modul4_test.cpp`) |
+| M4-T4 | DFS gezinme sırası ve sınır kontrolü | Başlangıç `[1] Merkez Kutuphane`, ardından `99` | `1 -> 2 -> 3 -> 6 -> 5 -> 4` (`6 / 6`), `99` için uyarı mesajı | Geçti (`tests/modul4_test.cpp`) |
+| M4-T5 | Dijkstra en kısa rota | `1 -> 1`, `1 -> 5` (250 m < 300 m), `1 -> 6` (440 m), `1 -> 99` ve kopuk graf `0 -> 2` | Doğru mesafe ve rota yazdırılır; ulaşılamayan düğümde uyarı verir | Geçti (`tests/modul4_test.cpp`) |
+| M4-T6 | Menü akışı ve geçersiz giriş | `abc`, `99`, `1`, `2` (`0`, `1`), `3` (`1`), `4` (`9`, `1->9`, `1->5`), `0` | Hatalı girişlerde anlaşılır mesaj verir, `0` ile ana menüye döner | Geçti (`tests/modul4_test.cpp` & `kutuphane`) |
