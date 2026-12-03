@@ -4,16 +4,20 @@
 #endif
 
 #include "modul1.h"
+#include "modul2.h"
 #include <iostream>
 
 using namespace std;
 
-static void anaMenu(KitapListesi& kitaplar, DuyuruListesi& duyurular) {
+static void anaMenu(KitapListesi& kitaplar,
+                    DuyuruListesi& duyurular,
+                    OduncKuyrugu& kuyruk,
+                    IslemYigini& yigin) {
     int secim = -1;
     while (true) {
         cout << "\n=== KAMPUS KUTUPHANESI VE OGRENCI HIZMETLERI ===\n"
              << "1. Modul 1: Kitap Katalogu ve Duyurular\n"
-             << "2. Modul 2: Islem Gecmisi ve Bekleme Kuyrugu (yakinda)\n"
+             << "2. Modul 2: Islem Gecmisi ve Bekleme Kuyrugu\n"
              << "3. Modul 3: Siralama ve Ikili Arama (yakinda)\n"
              << "4. Modul 4: Kampus Rota Analizi (yakinda)\n"
              << "0. Cikis\n"
@@ -36,6 +40,8 @@ static void anaMenu(KitapListesi& kitaplar, DuyuruListesi& duyurular) {
                 modul1Menu(kitaplar, duyurular);
                 break;
             case 2:
+                modul2Menu(kuyruk, yigin);
+                break;
             case 3:
             case 4:
                 cout << "Bu modul henuz entegre edilmedi.\n";
@@ -50,13 +56,20 @@ static void anaMenu(KitapListesi& kitaplar, DuyuruListesi& duyurular) {
 int main() {
     KitapListesi kitaplar;
     DuyuruListesi duyurular;
+    OduncKuyrugu kuyruk;
+    IslemYigini yigin;
+
     listeBaslat(kitaplar);
     duyuruBaslat(duyurular);
+    kuyrukBaslat(kuyruk);
+    yiginBaslat(yigin);
 
-    anaMenu(kitaplar, duyurular);
+    anaMenu(kitaplar, duyurular, kuyruk, yigin);
 
     listeyiTemizle(kitaplar);
     duyuruTemizle(duyurular);
+    kuyrukTemizle(kuyruk);
+    yiginTemizle(yigin);
 
 #ifdef _MSC_VER
     _CrtDumpMemoryLeaks();
