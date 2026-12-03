@@ -5,6 +5,7 @@
 
 #include "modul1.h"
 #include "modul2.h"
+#include "modul3.h"
 #include <iostream>
 
 using namespace std;
@@ -18,7 +19,7 @@ static void anaMenu(KitapListesi& kitaplar,
         cout << "\n=== KAMPUS KUTUPHANESI VE OGRENCI HIZMETLERI ===\n"
              << "1. Modul 1: Kitap Katalogu ve Duyurular\n"
              << "2. Modul 2: Islem Gecmisi ve Bekleme Kuyrugu\n"
-             << "3. Modul 3: Siralama ve Ikili Arama (yakinda)\n"
+             << "3. Modul 3: Siralama ve Ikili Arama\n"
              << "4. Modul 4: Kampus Rota Analizi (yakinda)\n"
              << "0. Cikis\n"
              << "Secim: ";
@@ -43,6 +44,8 @@ static void anaMenu(KitapListesi& kitaplar,
                 modul2Menu(kuyruk, yigin);
                 break;
             case 3:
+                modul3Menu(kitaplar);
+                break;
             case 4:
                 cout << "Bu modul henuz entegre edilmedi.\n";
                 break;
