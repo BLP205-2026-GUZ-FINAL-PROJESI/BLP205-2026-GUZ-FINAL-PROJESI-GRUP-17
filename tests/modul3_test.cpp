@@ -158,13 +158,12 @@ static void testQuickSortVeBinarySearchId() {
 
 static void testMenuAkisiVeGecersizGiris() {
     KitapListesi kitaplar;
-    DuyuruListesi duyurular;
     listeBaslat(kitaplar);
-    duyuruBaslat(duyurular);
-    {
-        CoutCapture cap;
-        ornekVeriYukle(kitaplar, duyurular);
-    }
+    kitapSonaEkle(kitaplar, 101, "Veri Yapilari", "Ali Yilmaz", 350);
+    kitapSonaEkle(kitaplar, 102, "C++ Programlama", "Ayse Kaya", 420);
+    kitapSonaEkle(kitaplar, 103, "Algoritma Analizi", "Mehmet Demir", 510);
+    kitapSonaEkle(kitaplar, 104, "Veritabani Sistemleri", "Zeynep Arslan", 280);
+    kitapSonaEkle(kitaplar, 105, "Isletim Sistemleri", "Can Ozturk", 600);
 
     // Gecersiz secim, secenek 1, secenek 2 (bulunan ID 104), secenek 2 (bulunamayan ID 999),
     // secenek 2 (gecersiz ID abc), secenek 2 (negatif ID -5), cikis 0
@@ -197,7 +196,6 @@ static void testMenuAkisiVeGecersizGiris() {
     assert(out.find("Deger pozitif olmalidir") != std::string::npos);
 
     listeyiTemizle(kitaplar);
-    duyuruTemizle(duyurular);
     std::cout << "[PASS] testMenuAkisiVeGecersizGiris\n";
 }
 

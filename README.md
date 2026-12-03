@@ -43,7 +43,6 @@ g++ -std=c++11 modul1.cpp modul3.cpp tests/modul3_test.cpp -o modul3_test
   10. Duyuruları göster (tam tur)
   11. Kataloğu dosyaya yaz (`katalog.txt`)
   12. Dosyadan oku ve göster (`katalog.txt`)
-  13. Örnek veri yükle (5 kitap + 3 duyuru)
   0. Ana menüye dön
 - **Modül 3 Entegrasyonu:** `listedenDiziyeAktar(const KitapListesi& l, Kitap dizi[], int maxAdet)` fonksiyonu bağlı listedeki kitapları kopya diziye aktarır; orijinal liste sırası bozulmaz.
 
@@ -79,16 +78,13 @@ g++ -std=c++11 modul1.cpp modul3.cpp tests/modul3_test.cpp -o modul3_test
 
 ## Örnek Kullanım
 
-Program çalıştırıldığında ana menüden `1` (Modül 1) seçilir. Örnek veri yükleme (`13`), ileri listeleme (`5`), katalog analizi (`7`) ve dairesel duyuru turu (`10`) çalıştırıldığında elde edilen örnek çıktı:
+Program çalıştırıldığında ana menüden `1` (Modül 1) seçilir. Kitap ekleme (`2`), ileri listeleme (`5`), katalog analizi (`7`) ve dairesel duyuru turu (`10`) çalıştırıldığında elde edilen örnek çıktı:
 
 ```text
 === KAMPUS KUTUPHANESI VE OGRENCI HIZMETLERI ===
 1. Modul 1: Kitap Katalogu ve Duyurular
 ...
 Secim: 1
-
-Secim: 13
-Ornek veriler yuklendi.
 
 Secim: 5
 ID: 101 | Ad: Veri Yapilari | Yazar: Ali Yilmaz | Sayfa: 350
