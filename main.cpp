@@ -6,6 +6,7 @@
 #include "modul1.h"
 #include "modul2.h"
 #include "modul3.h"
+#include "modul4.h"
 #include <iostream>
 
 using namespace std;
@@ -13,14 +14,15 @@ using namespace std;
 static void anaMenu(KitapListesi& kitaplar,
                     DuyuruListesi& duyurular,
                     OduncKuyrugu& kuyruk,
-                    IslemYigini& yigin) {
+                    IslemYigini& yigin,
+                    KampusGraf& kampusGraf) {
     int secim = -1;
     while (true) {
         cout << "\n=== KAMPUS KUTUPHANESI VE OGRENCI HIZMETLERI ===\n"
              << "1. Modul 1: Kitap Katalogu ve Duyurular\n"
              << "2. Modul 2: Islem Gecmisi ve Bekleme Kuyrugu\n"
              << "3. Modul 3: Siralama ve Ikili Arama\n"
-             << "4. Modul 4: Kampus Rota Analizi (yakinda)\n"
+             << "4. Modul 4: Kampus Rota Analizi\n"
              << "0. Cikis\n"
              << "Secim: ";
 
@@ -47,7 +49,7 @@ static void anaMenu(KitapListesi& kitaplar,
                 modul3Menu(kitaplar);
                 break;
             case 4:
-                cout << "Bu modul henuz entegre edilmedi.\n";
+                modul4Menu(kampusGraf);
                 break;
             default:
                 cout << "Gecersiz secim, tekrar deneyin.\n";
@@ -61,6 +63,7 @@ int main() {
     DuyuruListesi duyurular;
     OduncKuyrugu kuyruk;
     IslemYigini yigin;
+    KampusGraf kampusGraf;
 
     listeBaslat(kitaplar);
     duyuruBaslat(duyurular);
@@ -68,8 +71,9 @@ int main() {
     yiginBaslat(yigin);
 
     ornekVeriYukle(kitaplar, duyurular);
+    ornekKampusVerisiYukle(kampusGraf);
 
-    anaMenu(kitaplar, duyurular, kuyruk, yigin);
+    anaMenu(kitaplar, duyurular, kuyruk, yigin, kampusGraf);
 
     listeyiTemizle(kitaplar);
     duyuruTemizle(duyurular);
