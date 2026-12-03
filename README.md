@@ -116,7 +116,13 @@ Secim: 10
 
 ![Modül 1 Katalog Analizi](screenshots/modul1_katalog_analizi.png)
 
-*(Ana menü ve Modül 2, 3, 4 ekran görüntüleri tüm modüller tamamlandığında eklenecektir.)*
+### Modül 2 Ekran Görüntüleri
+
+![Modül 2 Menü](screenshots/modul2_menu.jpg)
+
+![Modül 2 İşlem Geçmişi (Stack - LIFO)](screenshots/modul2_stack_lifo.jpg)
+
+*(Ana menü ve Modül 3, 4 ekran görüntüleri tüm modüller tamamlandığında eklenecektir.)*
 
 ## Bilinen Sınırlılıklar
 
