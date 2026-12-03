@@ -430,6 +430,37 @@ static bool kitapBilgisiAl(int& id, string& ad, string& yazar, int& sayfa) {
     return true;
 }
 
+void ornekVeriYukle(KitapListesi& kitaplar, DuyuruListesi& duyurular) {
+    const int ids[5] = {101, 102, 103, 104, 105};
+    const char* adlar[5] = {
+        "Veri Yapilari",
+        "C++ Programlama",
+        "Algoritma Analizi",
+        "Veritabani Sistemleri",
+        "Isletim Sistemleri"
+    };
+    const char* yazarlar[5] = {
+        "Ali Yilmaz",
+        "Ayse Kaya",
+        "Mehmet Demir",
+        "Zeynep Arslan",
+        "Can Ozturk"
+    };
+    const int sayfalar[5] = {350, 420, 510, 280, 600};
+
+    for (int i = 0; i < 5; i++) {
+        if (kitapBul(kitaplar, ids[i]) == NULL) {
+            kitapSonaEkle(kitaplar, ids[i], adlar[i], yazarlar[i], sayfalar[i]);
+        }
+    }
+
+    if (duyurular.adet == 0) {
+        duyuruEkle(duyurular, 1, "Kutuphane cumartesi gunleri 09:00-17:00 arasi aciktir.");
+        duyuruEkle(duyurular, 2, "Yeni donem veri yapilari kitaplari raflara eklendi.");
+        duyuruEkle(duyurular, 3, "Sinav haftasinda okuma salonu 24 saat acik olacaktir.");
+    }
+}
+
 void modul1Menu(KitapListesi& kitaplar, DuyuruListesi& duyurular) {
     int secim = -1;
     while (true) {

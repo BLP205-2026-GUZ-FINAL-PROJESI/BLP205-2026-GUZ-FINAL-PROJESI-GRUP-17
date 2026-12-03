@@ -67,6 +67,8 @@ int main() {
     kuyrukBaslat(kuyruk);
     yiginBaslat(yigin);
 
+    ornekVeriYukle(kitaplar, duyurular);
+
     anaMenu(kitaplar, duyurular, kuyruk, yigin);
 
     listeyiTemizle(kitaplar);
