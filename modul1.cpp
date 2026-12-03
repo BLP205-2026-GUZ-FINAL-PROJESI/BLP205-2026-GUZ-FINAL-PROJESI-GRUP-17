@@ -156,28 +156,36 @@ static void kitapSatirYazdir(const Kitap* p) {
 }
 
 void ileriListele(const KitapListesi& l) {
+    cout << "\n--- KITAP KATALOGU (ILERI) ---\n";
     if (l.adet == 0) {
         cout << "Katalog bos.\n";
+        cout << "------------------------------\n";
         return;
     }
     for (Kitap* p = l.bas; p != NULL; p = p->next) {
         kitapSatirYazdir(p);
     }
+    cout << "------------------------------\n";
 }
 
 void geriListele(const KitapListesi& l) {
+    cout << "\n--- KITAP KATALOGU (GERI) ---\n";
     if (l.adet == 0) {
         cout << "Katalog bos.\n";
+        cout << "-----------------------------\n";
         return;
     }
     for (Kitap* p = l.son; p != NULL; p = p->prev) {
         kitapSatirYazdir(p);
     }
+    cout << "-----------------------------\n";
 }
 
 void katalogAnalizi(const KitapListesi& l) {
+    cout << "\n--- KATALOG ANALIZI ---\n";
     if (l.adet == 0 || l.bas == NULL) {
         cout << "Katalog bos.\n";
+        cout << "-----------------------\n";
         return;
     }
 
@@ -198,16 +206,19 @@ void katalogAnalizi(const KitapListesi& l) {
 
     // Tam sayi bolmesini onlemek icin (double) donusumu yapilir
     double ortalama = (double)toplamSayfa / l.adet;
-    cout << "Toplam kitap: " << l.adet << "\n";
-    cout << "Toplam sayfa: " << toplamSayfa << "\n";
-    cout << "Ortalama sayfa: " << fixed << setprecision(2) << ortalama << "\n";
-    cout << "En az sayfali: " << enAz->ad << " (" << enAz->sayfa << " sayfa)\n";
-    cout << "En cok sayfali: " << enCok->ad << " (" << enCok->sayfa << " sayfa)\n";
+    cout << "Toplam kitap   : " << l.adet << "\n";
+    cout << "Toplam sayfa   : " << toplamSayfa << "\n";
+    cout << "Ortalama sayfa : " << fixed << setprecision(2) << ortalama << "\n";
+    cout << "En az sayfali  : " << enAz->ad << " (" << enAz->sayfa << " sayfa)\n";
+    cout << "En cok sayfali : " << enCok->ad << " (" << enCok->sayfa << " sayfa)\n";
+    cout << "-----------------------\n";
 }
 
 void esikUstuListele(const KitapListesi& l, int esik) {
+    cout << "\n--- ESIK USTU KITAPLAR (>" << esik << ") ---\n";
     if (l.adet == 0) {
         cout << "Katalog bos.\n";
+        cout << "----------------------------------\n";
         return;
     }
     int bulunan = 0;
@@ -220,6 +231,7 @@ void esikUstuListele(const KitapListesi& l, int esik) {
     if (bulunan == 0) {
         cout << "Esigi asan kitap yok.\n";
     }
+    cout << "----------------------------------\n";
 }
 
 int listedenDiziyeAktar(const KitapListesi& l, Kitap dizi[], int maxAdet) {
@@ -279,8 +291,10 @@ void duyuruEkle(DuyuruListesi& d, int no, const string& metin) {
 }
 
 void duyuruTamTur(const DuyuruListesi& d) {
+    cout << "\n--- DUYURU PANOSU (TAM TUR) ---\n";
     if (d.bas == NULL) {
         cout << "Duyuru yok.\n";
+        cout << "-------------------------------\n";
         return;
     }
     // do-while kullanilir cunku baslangicta p == d.bas; bas'a donunce durur (sonsuz dongu olmaz)
@@ -289,6 +303,7 @@ void duyuruTamTur(const DuyuruListesi& d) {
         cout << "[" << p->no << "] " << p->metin << "\n";
         p = p->next;
     } while (p != d.bas);
+    cout << "-------------------------------\n";
 }
 
 void duyuruTemizle(DuyuruListesi& d) {
@@ -340,9 +355,11 @@ bool katalogDosyayaYaz(const KitapListesi& l, const string& dosyaAdi) {
 }
 
 bool katalogDosyadanOkuYazdir(const string& dosyaAdi) {
+    cout << "\n--- DOSYA KAYITLARI ---\n";
     ifstream f(dosyaAdi.c_str());
     if (!f) {
         cout << "Dosya bulunamadi: " << dosyaAdi << "\n";
+        cout << "-----------------------\n";
         return false;
     }
 
@@ -387,6 +404,7 @@ bool katalogDosyadanOkuYazdir(const string& dosyaAdi) {
     } else if (gecerliSayac == 0) {
         cout << "Gecerli kayit bulunamadi.\n";
     }
+    cout << "-----------------------\n";
     return true;
 }
 
