@@ -31,19 +31,19 @@ g++ -std=c++11 modul1.cpp modul3.cpp tests/modul3_test.cpp -o modul3_test
   - `Duyuru` / `DuyuruListesi`: Tek yönlü dairesel bağlı liste (`son->next == bas`). `do-while` ile bir tam tur yazdırma.
 - **Dosya Formatı (`katalog.txt`):** Her satır `id|ad|yazar|sayfa` biçiminde saklanır.
 - **Modül 1 Menü Özeti:**
-  1. Kitap başa ekle
-  2. Kitap sona ekle
-  3. Kitabı hedef ID öncesine ekle
-  4. Kitap sil (ID ile)
-  5. İleri listele
-  6. Geri listele
-  7. Katalog analizi (toplam, toplam sayfa, ortalama, en az/en çok sayfalı)
-  8. Sayfa eşiğini aşan kitaplar
-  9. Duyuru ekle
-  10. Duyuruları göster (tam tur)
-  11. Kataloğu dosyaya yaz (`katalog.txt`)
-  12. Dosyadan oku ve göster (`katalog.txt`)
-  0. Ana menüye dön
+  - `1.` Kitap başa ekle
+  - `2.` Kitap sona ekle
+  - `3.` Kitabı hedef ID öncesine ekle
+  - `4.` Kitap sil (ID ile)
+  - `5.` İleri listele
+  - `6.` Geri listele
+  - `7.` Katalog analizi (toplam, toplam sayfa, ortalama, en az/en çok sayfalı)
+  - `8.` Sayfa eşiğini aşan kitaplar
+  - `9.` Duyuru ekle
+  - `10.` Duyuruları göster (tam tur)
+  - `11.` Kataloğu dosyaya yaz (`katalog.txt`)
+  - `12.` Dosyadan oku ve göster (`katalog.txt`)
+  - `0.` Ana menüye dön
 - **Modül 3 Entegrasyonu:** `listedenDiziyeAktar(const KitapListesi& l, Kitap dizi[], int maxAdet)` fonksiyonu bağlı listedeki kitapları kopya diziye aktarır; orijinal liste sırası bozulmaz.
 
 ## Modül 2: İşlem Geçmişi (Stack) ve Bekleme Kuyruğu (Queue)
@@ -53,14 +53,14 @@ g++ -std=c++11 modul1.cpp modul3.cpp tests/modul3_test.cpp -o modul3_test
   - `IslemDugumu` / `IslemYigini`: Bağlı liste tabanlı yığın (`top`, `adet`). `yiginPush`, `yiginPop`, `yiginPeek`, `yiginListele` ve `yiginTemizle` işlemlerini içerir.
   - `OgrenciDugumu` / `OduncKuyrugu`: Bağlı liste tabanlı kuyruk (`front`, `rear`, `adet`). Öğrenci numarası, ad-soyad ve talep edilen kitap bilgilerini tutar; `kuyrukEnqueue`, `kuyrukDequeue`, `kuyrukListele` ve `kuyrukTemizle` işlemlerini içerir.
 - **Modül 2 Menü Özeti:**
-  1. Ödünç sırasına öğrenci ekle (`Queue - Enqueue`, işlemi yığına kaydeder)
-  2. Sıradaki öğrenciye kitap ver ve çıkar (`Queue - Dequeue`, işlemi yığına kaydeder)
-  3. Bekleyen öğrenci kuyruğunu listele (`FIFO`)
-  4. İşlem geçmişini görüntüle (`Stack - LIFO`)
-  5. En son yapılan işlemi gör (`Stack - Peek/Top`)
-  6. Son işlemi geri al / yığından çıkar (`Stack - Pop/Undo`)
-  7. Yığına manuel işlem ekle (`Stack - Push`)
-  0. Ana menüye dön
+  - `1.` Ödünç sırasına öğrenci ekle (`Queue - Enqueue`, işlemi yığına kaydeder)
+  - `2.` Sıradaki öğrenciye kitap ver ve çıkar (`Queue - Dequeue`, işlemi yığına kaydeder)
+  - `3.` Bekleyen öğrenci kuyruğunu listele (`FIFO`)
+  - `4.` İşlem geçmişini görüntüle (`Stack - LIFO`)
+  - `5.` En son yapılan işlemi gör (`Stack - Peek/Top`)
+  - `6.` Son işlemi geri al / yığından çıkar (`Stack - Pop/Undo`)
+  - `7.` Yığına manuel işlem ekle (`Stack - Push`)
+  - `0.` Ana menüye dön
 
 ## Modül 3: Sıralama ve Arama Algoritmaları
 
@@ -72,9 +72,9 @@ g++ -std=c++11 modul1.cpp modul3.cpp tests/modul3_test.cpp -o modul3_test
   - `quickSortId`: Kitap ID'sine göre küçükten büyüğe sıralar, karşılaştırma ve takas sayısını raporlar.
   - `binarySearchId`: ID'ye göre sıralı dizi üzerinde ikili arama yapar, bulunma durumunu ve adım sayısını gösterir.
 - **Modül 3 Menü Özeti:**
-  1. Bubble Sort vs Insertion Sort (Sayfa Sayısına Göre Karşılaştırma)
-  2. Quick Sort (ID'ye Göre) ve Binary Search (İkili Arama)
-  0. Ana menüye dön
+  - `1.` Bubble Sort vs Insertion Sort (Sayfa Sayısına Göre Karşılaştırma)
+  - `2.` Quick Sort (ID'ye Göre) ve Binary Search (İkili Arama)
+  - `0.` Ana menüye dön
 
 ## Örnek Kullanım
 
