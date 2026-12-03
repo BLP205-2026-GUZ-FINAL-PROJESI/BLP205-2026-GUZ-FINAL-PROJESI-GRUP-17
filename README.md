@@ -7,7 +7,7 @@ C++11 veya üzeri bir derleyici (`g++` veya MSVC) ile derlenir:
 
 ```bash
 # Ana program
-g++ -std=c++11 main.cpp modul1.cpp modul2.cpp -o kutuphane
+g++ -std=c++11 main.cpp modul1.cpp modul2.cpp modul3.cpp -o kutuphane
 ./kutuphane
 
 # Modül 1 birim testleri
@@ -17,6 +17,10 @@ g++ -std=c++11 modul1.cpp tests/modul1_test.cpp -o modul1_test
 # Modül 2 birim testleri
 g++ -std=c++11 modul2.cpp tests/modul2_test.cpp -o modul2_test
 ./modul2_test
+
+# Modül 3 birim testleri
+g++ -std=c++11 modul1.cpp modul3.cpp tests/modul3_test.cpp -o modul3_test
+./modul3_test
 ```
 
 ## Modül 1: Kitap Kataloğu, Duyurular ve Dosya İşlemleri
@@ -57,6 +61,20 @@ g++ -std=c++11 modul2.cpp tests/modul2_test.cpp -o modul2_test
   5. En son yapılan işlemi gör (`Stack - Peek/Top`)
   6. Son işlemi geri al / yığından çıkar (`Stack - Pop/Undo`)
   7. Yığına manuel işlem ekle (`Stack - Push`)
+  0. Ana menüye dön
+
+## Modül 3: Sıralama ve Arama Algoritmaları
+
+- **Amaç:** Kitap kataloğunu diziye kopyalayarak sayfa sayısına ve kitap ID'sine göre sıralamak, ardından sıralı dizi üzerinde ikili arama yapmak.
+- **Veri Yapısı ve Aktarım (`modul3.h`, `modul1.h`):**
+  - `listedenDiziyeAktar` ile `KitapListesi` içindeki kayıtlar dinamik bir `Kitap` dizisine aktarılır; işlem bitiminde `delete[]` ile serbest bırakılır. Orijinal bağlı liste sırası korunur.
+  - `bubbleSortSayfa`: Sayfa sayısına göre küçükten büyüğe sıralar, karşılaştırma ve takas sayısını raporlar.
+  - `insertionSortSayfa`: Sayfa sayısına göre küçükten büyüğe sıralar, karşılaştırma ve kaydırma sayısını raporlar.
+  - `quickSortId`: Kitap ID'sine göre küçükten büyüğe sıralar, karşılaştırma ve takas sayısını raporlar.
+  - `binarySearchId`: ID'ye göre sıralı dizi üzerinde ikili arama yapar, bulunma durumunu ve adım sayısını gösterir.
+- **Modül 3 Menü Özeti:**
+  1. Bubble Sort vs Insertion Sort (Sayfa Sayısına Göre Karşılaştırma)
+  2. Quick Sort (ID'ye Göre) ve Binary Search (İkili Arama)
   0. Ana menüye dön
 
 ## Örnek Kullanım
@@ -102,4 +120,4 @@ Secim: 10
 - Dosya ayıracı olarak `|` kullanıldığı için kitap adı ve yazar adında `|` karakteri kabul edilmez.
 - Aynı kitap ID'si ile ikinci kez ekleme engellenir; ID ve sayfa sayısı pozitif tamsayı olmalıdır.
 - Kod içindeki tüm tanımlayıcılar, yorumlar ve konsol mesajları yalnızca ASCII karakterlerden oluşur.
-- Modül 3 ve Modül 4 diğer ekip üyeleri tarafından eklenecektir.
+- Modül 4 diğer ekip üyesi tarafından eklenecektir.
