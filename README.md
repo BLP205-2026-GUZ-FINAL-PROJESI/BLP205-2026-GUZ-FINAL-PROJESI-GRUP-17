@@ -131,6 +131,10 @@ Secim: 10
 
 - Tüm test senaryoları ve sonuçları [TEST_SENARYOLARI.md](TEST_SENARYOLARI.md) dosyasında yer almaktadır.
 
+### Ana Menü
+
+![Ana Menü](screenshots/ana_menu.png)
+
 ### Modül 1 Ekran Görüntüleri
 
 ![Modül 1 Menü](screenshots/modul1_menu.png)
@@ -150,8 +154,6 @@ Secim: 10
 ### Modül 4 Ekran Görüntüsü
 
 ![Modül 4 Komşuluk Matrisi](screenshots/modul4_komsuluk_matrisi.png)
-
-*(Ana menü ekran görüntüsü eklenecektir.)*
 
 ## Bilinen Sınırlılıklar
 
