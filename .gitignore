@@ -1,0 +1,13 @@
+.vs/
+.superpowers/
+docs/
+Debug/
+Release/
+x64/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.o
+kutuphane
+katalog.txt
