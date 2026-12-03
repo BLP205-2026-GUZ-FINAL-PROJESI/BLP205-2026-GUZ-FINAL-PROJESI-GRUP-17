@@ -7,7 +7,7 @@ C++11 veya üzeri bir derleyici (`g++` veya MSVC) ile derlenir:
 
 ```bash
 # Ana program
-g++ -std=c++11 main.cpp modul1.cpp modul2.cpp modul3.cpp -o kutuphane
+g++ -std=c++11 main.cpp modul1.cpp modul2.cpp modul3.cpp modul4.cpp -o kutuphane
 ./kutuphane
 
 # Modül 1 birim testleri
@@ -21,6 +21,10 @@ g++ -std=c++11 modul2.cpp tests/modul2_test.cpp -o modul2_test
 # Modül 3 birim testleri
 g++ -std=c++11 modul1.cpp modul3.cpp tests/modul3_test.cpp -o modul3_test
 ./modul3_test
+
+# Modül 4 birim testleri
+g++ -std=c++11 modul4.cpp tests/modul4_test.cpp -o modul4_test
+./modul4_test
 ```
 
 ## Modül 1: Kitap Kataloğu, Duyurular ve Dosya İşlemleri
@@ -76,6 +80,23 @@ g++ -std=c++11 modul1.cpp modul3.cpp tests/modul3_test.cpp -o modul3_test
   - `2.` Quick Sort (ID'ye Göre) ve Binary Search (İkili Arama)
   - `0.` Ana menüye dön
 
+## Modül 4: Graf ve Kampüs Rota Analizi
+
+- **Amaç:** Kampüs birimleri arasındaki yürüme mesafelerini ağırlıklı yönsüz graf olarak modellemek; BFS/DFS gezinmelerini ve Dijkstra algoritmasıyla en kısa rotayı hesaplamak.
+- **Veri Yapısı ve İşlevler (`modul4.h`):**
+  - `KampusGraf`: Sabit boyutlu iki boyutlu komşuluk matrisi (`komsulukMatrisi[MAKS_BINA][MAKS_BINA]`) ve bina adları dizisi (`MAKS_BINA = 10`).
+  - Referans 6 birimli kampüs modeli: `Merkez Kutuphane`, `MYO Bilgisayar Laboratuvari`, `Muhendislik Binasi`, `Ogrenci Isleri`, `Yemekhane ve Sosyal Alan`, `Konferans Salonu`.
+  - `komsulukMatrisiniYazdir`: Komşuluk matrisini metre cinsinden tablo hâlinde yazdırır (`0` doğrudan yol olmadığını belirtir).
+  - `grafBFS`: Sabit boyutlu FIFO kuyruk ile seçilen başlangıç binasından genişlik öncelikli gezinme yapar.
+  - `grafDFS`: Özyinelemeli yardımcı fonksiyon (`dfsYardimci`) ile derinlik öncelikli gezinme yapar.
+  - `dijkstraEnKisaRota`: Başlangıç ve hedef bina arasındaki en kısa mesafeyi ve izlenen rotayı hesaplar.
+- **Modül 4 Menü Özeti:**
+  - `1.` Kampüs binaları komşuluk matrisini görüntüle (2B Dizi)
+  - `2.` Graf BFS (Genişlik Öncelikli Arama) gezinmesi
+  - `3.` Graf DFS (Derinlik Öncelikli Arama) gezinmesi
+  - `4.` İki kampüs binası arası en kısa rota (Dijkstra algoritması)
+  - `0.` Ana menüye dön
+
 ## Örnek Kullanım
 
 Program başlangıçta 5 örnek kitap (`101`–`105`) ve 3 örnek duyuru ile açılır; istenirse menüden yeni kitap ve duyurular da eklenebilir. Ana menüden `1` (Modül 1) seçilip ileri listeleme (`5`), katalog analizi (`7`) ve dairesel duyuru turu (`10`) çalıştırıldığında elde edilen örnek çıktı:
@@ -123,4 +144,4 @@ Secim: 10
 - Dosya ayıracı olarak `|` kullanıldığı için kitap adı ve yazar adında `|` karakteri kabul edilmez.
 - Aynı kitap ID'si ile ikinci kez ekleme engellenir; ID ve sayfa sayısı pozitif tamsayı olmalıdır.
 - Kod içindeki tüm tanımlayıcılar, yorumlar ve konsol mesajları yalnızca ASCII karakterlerden oluşur.
-- Modül 4 diğer ekip üyesi tarafından eklenecektir.
+- Kampüs grafı en fazla `MAKS_BINA = 10` bina (düğüm) destekler ve kenar ağırlıkları pozitif tam sayıdır.
