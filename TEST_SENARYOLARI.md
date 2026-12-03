@@ -38,3 +38,23 @@ g++ -std=c++11 -Wall -Wextra modul1.cpp tests/modul1_test.cpp -o modul1_test.exe
 | T28 | Geçersiz sayı / `\|` girişi | ID=`abc`, `ad="Bad\|Title"` | Anlaşılır mesaj, kayıt eklenmez | Geçti (`tests/modul1_test.cpp`) |
 | T29 | Boşluklu ad girişi | Ad: `Veri Yapilari` | Ad tam okunur | Geçti (`tests/modul1_test.cpp`) |
 | T30 | Yazıp tekrar okuma | Yazma ardından okuma | Ekrandaki kayıtlar listedekilerle aynı | Geçti (`tests/modul1_test.cpp` & `kutuphane.exe`) |
+
+---
+
+# Modül 2 Test Senaryoları (M2-T1–M2-T7)
+
+Derleme ve çalıştırma:
+```bash
+g++ -std=c++11 -Wall -Wextra modul2.cpp tests/modul2_test.cpp -o modul2_test.exe
+./modul2_test.exe
+```
+
+| # | Test | Girdi / Koşul | Beklenen | Gerçekleşen |
+|---|---|---|---|---|
+| M2-T1 | Boş yığın ve boş kuyruk | Boşken `yiginPeek`, `yiginPop`, `yiginListele`, `kuyrukDequeue`, `kuyrukListele` | `false` döner, `"bos"` mesajı yazdırılır, çökme yok | Geçti (`tests/modul2_test.cpp`) |
+| M2-T2 | Boş girdi reddi | Boş veya yalnızca boşluk içeren alanlarla `yiginPush` / `kuyrukEnqueue` | `false` döner, kayıt eklenmez | Geçti (`tests/modul2_test.cpp`) |
+| M2-T3 | Yığın LIFO sırası | 3 işlem ekleme, `yiginListele`, `yiginPeek`, 3 kez `yiginPop` | En son eklenen en üstte görünür ve ilk çıkar | Geçti (`tests/modul2_test.cpp`) |
+| M2-T4 | Kuyruk FIFO sırası | 3 öğrenci (`101`, `102`, `103`) ekleme ve sırayla `kuyrukDequeue` | `101 -> 102 -> 103` sırasıyla hizmet verilir | Geçti (`tests/modul2_test.cpp`) |
+| M2-T5 | Son eleman silinince `rear` sıfırlama | Kuyruktaki son eleman çıkarıldıktan sonra `104` ekleme | `front == NULL` ve `rear == NULL` olur; sonraki `enqueue` sorunsuz çalışır | Geçti (`tests/modul2_test.cpp`) |
+| M2-T6 | Bellek temizleme ve yeniden kullanım | Dolu yığın ve kuyrukta `kuyrukTemizle` / `yiginTemizle` sonrası tekrar ekleme | Tüm düğümler `delete` edilir, `adet == 0`, işaretçiler `NULL` olur ve tekrar kullanılabilir | Geçti (`tests/modul2_test.cpp`) |
+| M2-T7 | Menü akışı ve geçersiz giriş | `abc`, `99`, `1..7`, `0` menü komutları | Geçersiz girişlerde uyarı verir, tüm alt menü seçenekleri çalışır | Geçti (`tests/modul2_test.cpp` & `kutuphane.exe`) |
