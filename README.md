@@ -7,12 +7,16 @@ C++11 veya üzeri bir derleyici (`g++` veya MSVC) ile derlenir:
 
 ```bash
 # Ana program
-g++ -std=c++11 *.cpp -o kutuphane
+g++ -std=c++11 main.cpp modul1.cpp modul2.cpp -o kutuphane
 ./kutuphane
 
 # Modül 1 birim testleri
 g++ -std=c++11 modul1.cpp tests/modul1_test.cpp -o modul1_test
 ./modul1_test
+
+# Modül 2 birim testleri
+g++ -std=c++11 modul2.cpp tests/modul2_test.cpp -o modul2_test
+./modul2_test
 ```
 
 ## Modül 1: Kitap Kataloğu, Duyurular ve Dosya İşlemleri
@@ -38,6 +42,22 @@ g++ -std=c++11 modul1.cpp tests/modul1_test.cpp -o modul1_test
   13. Örnek veri yükle (5 kitap + 3 duyuru)
   0. Ana menüye dön
 - **Modül 3 Entegrasyonu:** `listedenDiziyeAktar(const KitapListesi& l, Kitap dizi[], int maxAdet)` fonksiyonu bağlı listedeki kitapları kopya diziye aktarır; orijinal liste sırası bozulmaz.
+
+## Modül 2: İşlem Geçmişi (Stack) ve Bekleme Kuyruğu (Queue)
+
+- **Amaç:** Kütüphane işlem geçmişini LIFO mantığıyla yönetmek ve ödünç kitap bekleyen öğrencileri FIFO sırasında takip etmek.
+- **Veri Yapıları (`modul2.h`):**
+  - `IslemDugumu` / `IslemYigini`: Bağlı liste tabanlı yığın (`top`, `adet`). `yiginPush`, `yiginPop`, `yiginPeek`, `yiginListele` ve `yiginTemizle` işlemlerini içerir.
+  - `OgrenciDugumu` / `OduncKuyrugu`: Bağlı liste tabanlı kuyruk (`front`, `rear`, `adet`). Öğrenci numarası, ad-soyad ve talep edilen kitap bilgilerini tutar; `kuyrukEnqueue`, `kuyrukDequeue`, `kuyrukListele` ve `kuyrukTemizle` işlemlerini içerir.
+- **Modül 2 Menü Özeti:**
+  1. Ödünç sırasına öğrenci ekle (`Queue - Enqueue`, işlemi yığına kaydeder)
+  2. Sıradaki öğrenciye kitap ver ve çıkar (`Queue - Dequeue`, işlemi yığına kaydeder)
+  3. Bekleyen öğrenci kuyruğunu listele (`FIFO`)
+  4. İşlem geçmişini görüntüle (`Stack - LIFO`)
+  5. En son yapılan işlemi gör (`Stack - Peek/Top`)
+  6. Son işlemi geri al / yığından çıkar (`Stack - Pop/Undo`)
+  7. Yığına manuel işlem ekle (`Stack - Push`)
+  0. Ana menüye dön
 
 ## Örnek Kullanım
 
@@ -82,4 +102,4 @@ Secim: 10
 - Dosya ayıracı olarak `|` kullanıldığı için kitap adı ve yazar adında `|` karakteri kabul edilmez.
 - Aynı kitap ID'si ile ikinci kez ekleme engellenir; ID ve sayfa sayısı pozitif tamsayı olmalıdır.
 - Kod içindeki tüm tanımlayıcılar, yorumlar ve konsol mesajları yalnızca ASCII karakterlerden oluşur.
-- Modül 2, Modül 3 ve Modül 4 diğer ekip üyeleri tarafından eklenecektir.
+- Modül 3 ve Modül 4 diğer ekip üyeleri tarafından eklenecektir.
