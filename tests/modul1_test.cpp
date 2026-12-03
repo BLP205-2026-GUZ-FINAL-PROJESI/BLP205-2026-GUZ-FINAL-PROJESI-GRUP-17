@@ -284,24 +284,15 @@ static void testDosyaIslemleri() {
     std::remove(bozukDosya.c_str());
 }
 
-static void testOrnekVeriVeMenu() {
+static void testMenuGecersizGirisVeBoslukluAd() {
     KitapListesi kitaplar;
     DuyuruListesi duyurular;
     listeBaslat(kitaplar);
     duyuruBaslat(duyurular);
 
-    // ornekVeriYukle idempotent calismali
-    ornekVeriYukle(kitaplar, duyurular);
-    assert(kitaplar.adet == 5 && duyurular.adet == 3);
-    ornekVeriYukle(kitaplar, duyurular);
-    assert(kitaplar.adet == 5 && duyurular.adet == 3);
-
-    listeyiTemizle(kitaplar);
-    duyuruTemizle(duyurular);
-
-    // T24: gecersiz menu secimleri (abc, 99, -1)
+    // T24: gecersiz menu secimleri (abc, 99, 13, -1)
     {
-        CinFeed in("abc\n99\n-1\n0\n");
+        CinFeed in("abc\n99\n13\n-1\n0\n");
         CoutCapture cap;
         modul1Menu(kitaplar, duyurular);
         assert(cap.str().find("Gecersiz secim") != std::string::npos);
@@ -315,14 +306,14 @@ static void testOrnekVeriVeMenu() {
         assert(kitaplar.adet == 0);
     }
 
-    // T29: bosluklu ad girisi ve secenek 13 (ornek veri yukle)
+    // T29: bosluklu ad girisi
     {
-        CinFeed in("2\n202\nVeri Yapilari\nAli Yilmaz\n350\n13\n0\n");
+        CinFeed in("2\n202\nVeri Yapilari\nAli Yilmaz\n350\n0\n");
         CoutCapture cap;
         modul1Menu(kitaplar, duyurular);
         Kitap* k = kitapBul(kitaplar, 202);
         assert(k != NULL && k->ad == "Veri Yapilari" && k->yazar == "Ali Yilmaz" && k->sayfa == 350);
-        assert(kitaplar.adet == 6 && duyurular.adet == 3);
+        assert(kitaplar.adet == 1);
     }
 
     listeyiTemizle(kitaplar);
@@ -335,7 +326,7 @@ int main() {
     testListelemeAnalizEsikVeAktarma();
     testDaireselDuyuruListesi();
     testDosyaIslemleri();
-    testOrnekVeriVeMenu();
+    testMenuGecersizGirisVeBoslukluAd();
     std::cout << "Tum Task 1-6 testleri basarili.\n";
     return 0;
 }
