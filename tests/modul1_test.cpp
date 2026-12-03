@@ -290,6 +290,18 @@ static void testMenuGecersizGirisVeBoslukluAd() {
     listeBaslat(kitaplar);
     duyuruBaslat(duyurular);
 
+    // ornekVeriYukle idempotent calismali ve sonrasinda yeni ekleme yapilabilmeli
+    ornekVeriYukle(kitaplar, duyurular);
+    assert(kitaplar.adet == 5 && duyurular.adet == 3);
+    ornekVeriYukle(kitaplar, duyurular);
+    assert(kitaplar.adet == 5 && duyurular.adet == 3);
+    assert(kitapSonaEkle(kitaplar, 106, "Ek Kitap", "Yeni Yazar", 220));
+    duyuruEkle(duyurular, 4, "Ek duyuru");
+    assert(kitaplar.adet == 6 && duyurular.adet == 4);
+
+    listeyiTemizle(kitaplar);
+    duyuruTemizle(duyurular);
+
     // T24: gecersiz menu secimleri (abc, 99, 13, -1)
     {
         CinFeed in("abc\n99\n13\n-1\n0\n");

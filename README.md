@@ -78,7 +78,7 @@ g++ -std=c++11 modul1.cpp modul3.cpp tests/modul3_test.cpp -o modul3_test
 
 ## Örnek Kullanım
 
-Program çalıştırıldığında ana menüden `1` (Modül 1) seçilir. Kitap ekleme (`2`), ileri listeleme (`5`), katalog analizi (`7`) ve dairesel duyuru turu (`10`) çalıştırıldığında elde edilen örnek çıktı:
+Program başlangıçta 5 örnek kitap (`101`–`105`) ve 3 örnek duyuru ile açılır; istenirse menüden yeni kitap ve duyurular da eklenebilir. Ana menüden `1` (Modül 1) seçilip ileri listeleme (`5`), katalog analizi (`7`) ve dairesel duyuru turu (`10`) çalıştırıldığında elde edilen örnek çıktı:
 
 ```text
 === KAMPUS KUTUPHANESI VE OGRENCI HIZMETLERI ===
