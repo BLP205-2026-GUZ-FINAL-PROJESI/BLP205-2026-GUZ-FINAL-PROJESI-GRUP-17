@@ -109,7 +109,14 @@ Secim: 10
 ## Testler ve Ekran Görüntüleri
 
 - Tüm test senaryoları ve sonuçları [TEST_SENARYOLARI.md](TEST_SENARYOLARI.md) dosyasında yer almaktadır.
-- Ekran görüntüleri tüm modüller birleştirildikten sonra `screenshots/` klasörüne eklenip bu bölüme bağlanacaktır.
+
+### Modül 1 Ekran Görüntüleri
+
+![Modül 1 Menü](screenshots/modul1_menu.png)
+
+![Modül 1 Katalog Analizi](screenshots/modul1_katalog_analizi.png)
+
+*(Ana menü ve Modül 2, 3, 4 ekran görüntüleri tüm modüller tamamlandığında eklenecektir.)*
 
 ## Bilinen Sınırlılıklar
 
