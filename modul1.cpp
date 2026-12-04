@@ -25,6 +25,7 @@ void listeBaslat(KitapListesi& l) {
     l.adet = 0;
 }
 
+// Heap bellekte yeni kitap dugumu olusturur
 Kitap* kitapDugumuOlustur(int id, const string& ad, const string& yazar, int sayfa) {
     Kitap* yeni = new Kitap;
     yeni->id = id;
@@ -36,6 +37,7 @@ Kitap* kitapDugumuOlustur(int id, const string& ad, const string& yazar, int say
     return yeni;
 }
 
+// Bastan sona O(n) dogrusal arama ile kitabi bulur; yoksa NULL doner
 Kitap* kitapBul(const KitapListesi& l, int id) {
     for (Kitap* p = l.bas; p != NULL; p = p->next) {
         if (p->id == id) {
@@ -155,6 +157,7 @@ static void kitapSatirYazdir(const Kitap* p) {
          << " | Sayfa: " << p->sayfa << "\n";
 }
 
+// bas dugumden next ile bastan sona listeler
 void ileriListele(const KitapListesi& l) {
     cout << "\n--- KITAP KATALOGU (ILERI) ---\n";
     if (l.adet == 0) {
@@ -168,6 +171,7 @@ void ileriListele(const KitapListesi& l) {
     cout << "------------------------------\n";
 }
 
+// son dugumden prev ile sondan basa listeler
 void geriListele(const KitapListesi& l) {
     cout << "\n--- KITAP KATALOGU (GERI) ---\n";
     if (l.adet == 0) {
@@ -340,6 +344,7 @@ static bool pozitifSayiyaCevir(const string& s, int& sonuc) {
     return true;
 }
 
+// Kitaplari id|ad|yazar|sayfa formatinda dosyaya yazar
 bool katalogDosyayaYaz(const KitapListesi& l, const string& dosyaAdi) {
     ofstream f(dosyaAdi.c_str());
     if (!f) {
@@ -375,6 +380,7 @@ bool katalogDosyadanOkuYazdir(const string& dosyaAdi) {
         }
         toplamSatir++;
 
+        // Satiri '|' ayiracina gore 4 alana bolup dogrular ve ekrana yazdirir
         stringstream ss(satir);
         string idS, ad, yazar, sayfaS;
         if (!getline(ss, idS, '|') || !getline(ss, ad, '|') ||
@@ -498,6 +504,7 @@ void modul1Menu(KitapListesi& kitaplar, DuyuruListesi& duyurular) {
              << " 0. Ana menuye don\n"
              << "Secim: ";
 
+        // Sayi yerine harf girilirse sonsuz donguyu onlemek icin tamponu temizle
         if (!(cin >> secim)) {
             cin.clear();
             cin.ignore(10000, '\n');
